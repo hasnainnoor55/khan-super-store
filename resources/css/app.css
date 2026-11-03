@@ -1,0 +1,335 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+
+/* =========================================================
+   KHAN SUPER STORE - LIVE SEARCH
+   ========================================================= */
+
+.kss-search-results {
+    position: relative;
+    width: 100%;
+    margin-top: 12px;
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 16px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    max-height: 520px;
+    overflow-y: auto;
+    z-index: 1050;
+}
+
+.kss-search-results[hidden] {
+    display: none !important;
+}
+
+
+/* Section heading */
+
+.kss-search-section-title {
+    padding: 12px 18px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #6c757d;
+    background: #f8f9fa;
+}
+
+
+/* Search item */
+
+.kss-search-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 68px;
+    padding: 10px 16px;
+    color: #212529;
+    text-decoration: none;
+    border-bottom: 1px solid #f1f3f5;
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.kss-search-item:last-child {
+    border-bottom: 0;
+}
+
+.kss-search-item:hover,
+.kss-search-item.active {
+    background: #f8fdf9;
+    transform: translateX(2px);
+}
+
+
+/* Category / emoji icon */
+
+.kss-search-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #f1f8f3;
+    font-size: 21px;
+}
+
+
+/* Product image */
+
+.kss-search-product-image {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+    background: #fff;
+}
+
+
+/* Text */
+
+.kss-search-item-content {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.kss-search-item-content strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: #212529;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.kss-search-item-content small {
+    font-size: 12px;
+    color: #6c757d;
+}
+
+
+/* Arrow */
+
+.kss-search-item > .fa-chevron-right {
+    font-size: 11px;
+    color: #adb5bd;
+}
+
+
+/* Price */
+
+.kss-search-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    white-space: nowrap;
+}
+
+.kss-search-price strong {
+    color: #198754;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.kss-search-old-price {
+    color: #999;
+    font-size: 11px;
+}
+
+
+/* Empty result */
+
+.kss-search-empty {
+    min-height: 100px;
+    padding: 25px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    color: #6c757d;
+    font-size: 14px;
+}
+
+.kss-search-empty i {
+    color: #adb5bd;
+    font-size: 18px;
+}
+
+
+/* Loading */
+
+.kss-search-loading {
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #6c757d;
+    font-size: 14px;
+}
+
+.kss-search-loading i {
+    color: #198754;
+}
+
+
+/* View all */
+
+.kss-search-view-all {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 18px;
+    background: #f8f9fa;
+    color: #198754;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.kss-search-view-all:hover,
+.kss-search-view-all.active {
+    background: #e9f7ef;
+    color: #146c43;
+}
+
+
+/* Search panel */
+
+.kss-search-panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    padding: 18px 0 22px;
+    background: rgba(255, 255, 255, 0.98);
+    border-top: 1px solid #f0f0f0;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    z-index: 1040;
+}
+
+
+/* Search form */
+
+.kss-search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+}
+
+.kss-search-form > i {
+    margin-left: 8px;
+    color: #6c757d;
+}
+
+.kss-search-form input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    padding: 10px 4px;
+    font-size: 15px;
+    background: transparent;
+}
+
+.kss-search-form input:focus {
+    box-shadow: none;
+}
+
+.kss-search-form .btn {
+    white-space: nowrap;
+}
+
+
+/* Scrollbar */
+
+.kss-search-results::-webkit-scrollbar {
+    width: 7px;
+}
+
+.kss-search-results::-webkit-scrollbar-track {
+    background: #f8f9fa;
+}
+
+.kss-search-results::-webkit-scrollbar-thumb {
+    background: #ced4da;
+    border-radius: 20px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 575.98px) {
+
+    .kss-search-panel {
+        padding: 12px 0 16px;
+    }
+
+    .kss-search-form {
+        border-radius: 12px;
+    }
+
+    .kss-search-form .btn {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .kss-search-item {
+        padding: 9px 12px;
+        gap: 9px;
+    }
+
+    .kss-search-product-image {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+    }
+
+    .kss-search-icon {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        font-size: 18px;
+    }
+
+    .kss-search-item-content strong {
+        font-size: 13px;
+    }
+
+    .kss-search-price strong {
+        font-size: 12px;
+    }
+
+    .kss-search-results {
+        max-height: 65vh;
+    }
+}

@@ -1,0 +1,185 @@
+/* =====================================================================
+   KHAN SUPER STORE: order confirmation (also used by My Orders in Step 15)
+   ===================================================================== */
+
+.order-success { max-width: 900px; margin: 0 auto; }
+.ord-card { padding: 1.6rem; margin-bottom: 1.5rem; }
+@media (min-width: 768px) { .ord-card { padding: 1.9rem; } }
+.order-success .row.g-4 .ord-card { margin-bottom: 0; }
+
+/* ---------- Success banner ---------- */
+.success-hero {
+    position: relative; overflow: hidden; margin-bottom: 1.5rem; padding: 2.4rem 1.5rem 2.2rem; text-align: center;
+    background: #fff; border: 1px solid var(--kss-border); border-radius: 28px; box-shadow: var(--kss-shadow);
+}
+.success-hero h1 { position: relative; font-size: clamp(1.5rem, 4vw, 2.2rem); margin-bottom: .6rem; }
+.success-hero p { position: relative; max-width: 520px; margin-inline: auto; }
+
+.success-check { position: relative; width: 92px; height: 92px; margin: 0 auto 1.1rem; }
+.success-check svg { width: 100%; height: 100%; }
+.sc-circle {
+    stroke: var(--kss-primary); stroke-width: 3;
+    stroke-dasharray: 151; stroke-dashoffset: 151; animation: kssStroke .7s .1s ease forwards;
+}
+.sc-tick {
+    stroke: var(--kss-primary); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 40; stroke-dashoffset: 40; animation: kssStroke .45s .75s ease forwards;
+}
+@keyframes kssStroke { to { stroke-dashoffset: 0; } }
+
+.confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.confetti i {
+    position: absolute; top: -14px; left: var(--x); width: 8px; height: 14px;
+    border-radius: 2px; background: var(--c); opacity: 0;
+    animation: kssConfetti var(--d) var(--delay) ease-in forwards;
+}
+@keyframes kssConfetti {
+    0% { opacity: 1; transform: translateY(0) rotate(0); }
+    100% { opacity: 0; transform: translateY(360px) rotate(540deg); }
+}
+
+.order-number-box {
+    position: relative; display: inline-flex; align-items: center; gap: .9rem; flex-wrap: wrap; justify-content: center;
+    padding: .8rem 1.2rem; border: 2px dashed var(--kss-primary); border-radius: var(--kss-radius-sm);
+    background: var(--kss-primary-soft);
+}
+.order-number-box span { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--kss-muted); }
+.order-number-box strong { font-family: var(--kss-font-heading); font-size: clamp(1.1rem, 3.5vw, 1.5rem); color: var(--kss-primary-dark); }
+.order-copy {
+    width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 50%;
+    background: #fff; color: var(--kss-primary); box-shadow: var(--kss-shadow-sm); transition: transform .2s, background .2s, color .2s;
+}
+.order-copy:hover { background: var(--kss-primary); color: #fff; transform: scale(1.08); }
+
+/* ---------- Meta row ---------- */
+.order-meta span:first-child { display: block; margin-bottom: .2rem; font-size: .76rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--kss-muted); }
+.order-meta strong { font-size: .95rem; }
+
+/* ---------- Items ---------- */
+.ord-item { display: flex; align-items: center; gap: .9rem; padding: .75rem 0; }
+.ord-item + .ord-item { border-top: 1px dashed var(--kss-border); }
+.ord-item-media { flex-shrink: 0; width: 58px; }
+.ord-item-media .kss-media { border: 1px solid var(--kss-border); border-radius: 12px; }
+.ord-item-media .kss-media img { padding: .25rem; }
+.ord-item-media .kss-art-emoji { font-size: 1.5rem; }
+.ord-item-info { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.ord-item-name { font-weight: 600; font-size: .94rem; line-height: 1.3; }
+.ord-item-meta { font-size: .8rem; color: var(--kss-muted); }
+
+/* ---------- Delivery details ---------- */
+.ord-details li { display: flex; gap: .85rem; padding: .5rem 0; font-size: .92rem; }
+.ord-details i { width: 18px; margin-top: .25rem; text-align: center; color: var(--kss-primary); }
+
+/* ---------- WhatsApp button ---------- */
+.order-wa {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    border: 2px solid #25d366; border-radius: 999px; background: #25d366; color: #fff; font-weight: 600;
+    transition: transform .25s var(--kss-ease), box-shadow .25s;
+}
+.order-wa:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 12px 24px rgba(37, 211, 102, .35); }
+
+
+
+
+
+
+
+
+
+
+
+/* =====================================================================
+   Step 15: My Orders (list, status timeline, print)
+   ===================================================================== */
+
+/* ---------- Order list ---------- */
+.order-row { margin-bottom: 1.1rem; padding: 1.2rem 1.4rem; }
+.order-row:hover { box-shadow: var(--kss-shadow); }
+.order-row-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: .9rem; border-bottom: 1px dashed var(--kss-border); }
+.order-row-label { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--kss-muted); }
+.order-row-number { font-family: var(--kss-font-heading); font-size: 1.05rem; font-weight: 700; color: var(--kss-primary-dark); }
+.order-row-number:hover { color: var(--kss-primary); text-decoration: underline; }
+
+.order-row-body { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; padding-top: .9rem; }
+.order-thumbs { display: flex; align-items: center; }
+.order-thumb {
+    position: relative; width: 48px; height: 48px; margin-left: -10px; overflow: hidden;
+    border: 2px solid #fff; border-radius: 12px; background: #fff; box-shadow: 0 2px 8px rgba(16, 60, 38, .15);
+}
+.order-thumb:first-child { margin-left: 0; }
+.order-thumb .kss-media { border-radius: 10px; }
+.order-thumb .kss-media img { padding: .15rem; }
+.order-thumb .kss-art-emoji { font-size: 1.2rem; animation: none; }
+.order-thumb-more { display: grid; place-items: center; background: var(--kss-primary-soft); color: var(--kss-primary-dark); font-size: .8rem; font-weight: 700; }
+
+.order-row-info { display: flex; flex-direction: column; gap: .2rem; flex: 1; min-width: 160px; font-size: .86rem; color: var(--kss-muted); }
+.order-row-info i { width: 16px; margin-right: .3rem; text-align: center; color: var(--kss-primary); }
+.order-row-total { display: flex; flex-direction: column; text-align: right; }
+.order-row-total span { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--kss-muted); }
+.order-row-total strong { font-family: var(--kss-font-heading); font-size: 1.1rem; }
+
+@media (max-width: 575.98px) {
+    .order-row-body { flex-direction: column; align-items: stretch; }
+    .order-row-total { text-align: left; }
+    .order-row-body .btn { width: 100%; }
+}
+
+/* ---------- Item name as a link ---------- */
+a.ord-item-name { color: var(--kss-ink); }
+a.ord-item-name:hover { color: var(--kss-primary); }
+
+/* ---------- Status timeline ---------- */
+.status-track { display: flex; margin: 0; padding: 0; list-style: none; }
+.status-track li {
+    position: relative; flex: 1; text-align: center;
+    font-size: .82rem; font-weight: 600; color: var(--kss-muted);
+}
+.status-track .dot {
+    position: relative; z-index: 1; width: 42px; height: 42px; margin: 0 auto .55rem;
+    display: grid; place-items: center; border: 3px solid var(--kss-border); border-radius: 50%;
+    background: #fff; font-size: .95rem; transition: background .3s, border-color .3s, color .3s;
+}
+/* line coming into a step from the previous one */
+.status-track li + li::before {
+    content: ""; position: absolute; top: 19px; left: -50%; width: 100%; height: 4px; background: var(--kss-border);
+}
+.status-track li.done::before, .status-track li.current::before { background: var(--kss-primary); }
+.status-track li.done, .status-track li.current { color: var(--kss-ink); }
+.status-track li.done .dot { border-color: var(--kss-primary); background: var(--kss-primary); color: #fff; }
+.status-track li.current .dot {
+    border-color: var(--kss-primary); color: var(--kss-primary);
+    box-shadow: 0 0 0 6px rgba(19, 138, 79, .15); animation: kssDotPulse 2s ease-in-out infinite;
+}
+@keyframes kssDotPulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(19, 138, 79, .15); }
+    50% { box-shadow: 0 0 0 9px rgba(19, 138, 79, .08); }
+}
+
+@media (max-width: 767.98px) {
+    .status-track { flex-direction: column; }
+    .status-track li { display: flex; align-items: center; gap: 1rem; padding-bottom: 1.5rem; text-align: left; font-size: .92rem; }
+    .status-track li:last-child { padding-bottom: 0; }
+    .status-track li .dot { margin: 0; flex-shrink: 0; }
+    .status-track li + li::before { display: none; }
+    .status-track li:not(:last-child)::after {
+        content: ""; position: absolute; left: 19px; top: 42px; bottom: 0; width: 4px; background: var(--kss-border);
+    }
+    .status-track li.done:not(:last-child)::after { background: var(--kss-primary); }
+}
+
+/* ---------- Cancelled ---------- */
+.order-cancelled {
+    display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem;
+    border: 1px solid #fecaca; border-radius: var(--kss-radius-sm); background: #fef2f2; color: #991b1b;
+}
+.order-cancelled i { font-size: 1.8rem; }
+
+/* ---------- Print ---------- */
+@media print {
+    .kss-topbar, .kss-header, .kss-footer, .kss-float-btn, .no-print, .page-hero .kss-breadcrumb, #kssLoader { display: none !important; }
+    body { background: #fff; }
+    .page-hero { padding: 1rem 0; color: #000; background: #fff !important; }
+    .page-hero * { color: #000 !important; }
+    .kss-card { box-shadow: none !important; border: 1px solid #ccc; break-inside: avoid; }
+    [data-reveal] { opacity: 1 !important; transform: none !important; }
+}

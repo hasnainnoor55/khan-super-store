@@ -1,0 +1,69 @@
+/* =====================================================================
+   KHAN SUPER STORE: checkout
+   ===================================================================== */
+
+/* ---------- Progress steps ---------- */
+.checkout-steps {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: .6rem; margin: 0 0 2rem; padding: 0; list-style: none;
+}
+.checkout-steps li { display: flex; align-items: center; gap: .6rem; font-size: .9rem; font-weight: 600; color: var(--kss-muted); }
+.checkout-steps li + li::before { content: ""; width: 46px; height: 2px; margin-right: .2rem; background: var(--kss-border); }
+.checkout-steps li.done::before, .checkout-steps li.active::before { background: var(--kss-primary); }
+.step-dot {
+    width: 34px; height: 34px; display: grid; place-items: center;
+    border: 2px solid var(--kss-border); border-radius: 50%; background: #fff; font-size: .85rem;
+}
+.checkout-steps li.done .step-dot { background: var(--kss-primary); border-color: var(--kss-primary); color: #fff; }
+.checkout-steps li.active { color: var(--kss-ink); }
+.checkout-steps li.active .step-dot { border-color: var(--kss-primary); color: var(--kss-primary); box-shadow: 0 0 0 4px rgba(19, 138, 79, .15); }
+
+/* ---------- Cards ---------- */
+.co-card { padding: 1.6rem; }
+@media (min-width: 768px) { .co-card { padding: 2rem; } }
+.co-card .form-label { font-weight: 600; font-size: .88rem; }
+.co-card .form-control { border-radius: 12px; padding: .7rem .95rem; }
+.co-title { display: flex; align-items: center; gap: .7rem; margin-bottom: 1.3rem; font-size: 1.1rem; }
+.co-num {
+    width: 30px; height: 30px; display: grid; place-items: center; flex-shrink: 0;
+    border-radius: 50%; background: var(--kss-gradient); color: #fff; font-size: .85rem;
+}
+
+/* ---------- Payment ---------- */
+.co-pay {
+    display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem;
+    border: 2px solid var(--kss-primary); border-radius: var(--kss-radius-sm); background: var(--kss-primary-soft);
+}
+.co-pay-icon {
+    width: 46px; height: 46px; display: grid; place-items: center; flex-shrink: 0;
+    border-radius: 14px; background: #fff; color: var(--kss-primary); font-size: 1.3rem;
+}
+.co-pay-check { margin-left: auto; color: var(--kss-primary); font-size: 1.3rem; }
+
+/* ---------- Summary ---------- */
+.co-summary { position: sticky; top: 110px; }
+@media (max-width: 991.98px) { .co-summary { position: static; } }
+
+.co-items { max-height: 340px; margin: 0 0 1rem; padding-right: .2rem; overflow-y: auto; }
+.co-item { display: flex; align-items: center; gap: .9rem; padding: .7rem 0; }
+.co-item + .co-item { border-top: 1px dashed var(--kss-border); }
+.co-item-media { position: relative; flex-shrink: 0; width: 56px; }
+.co-item-media .kss-media { border-radius: 12px; border: 1px solid var(--kss-border); }
+.co-item-media .kss-media img { padding: .25rem; }
+.co-item-media .kss-art-emoji { font-size: 1.5rem; }
+.co-item-qty {
+    position: absolute; top: -7px; right: -7px; min-width: 22px; height: 22px; padding: 0 5px;
+    display: grid; place-items: center; border: 2px solid #fff; border-radius: 999px;
+    background: var(--kss-ink); color: #fff; font-size: .7rem; font-weight: 700;
+}
+.co-item-info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.co-item-name { font-weight: 600; font-size: .92rem; line-height: 1.3; }
+.co-item-meta { font-size: .78rem; color: var(--kss-muted); }
+.co-item-total { font-size: .92rem; white-space: nowrap; }
+
+.co-store {
+    display: flex; gap: .8rem; align-items: flex-start; margin-top: 1.2rem;
+    padding: .9rem 1rem; border: 1px solid var(--kss-border); border-radius: var(--kss-radius-sm);
+    background: var(--kss-bg); font-size: .84rem;
+}
+.co-store i { margin-top: .2rem; color: var(--kss-primary); }

@@ -1,0 +1,92 @@
+/* =====================================================================
+   KHAN SUPER STORE: login, register, password reset, My Account
+   ===================================================================== */
+
+/* ---------- Split login / register card ---------- */
+.auth-section { padding: 2.5rem 0 1rem; }
+
+.auth-shell {
+    display: grid; grid-template-columns: 5fr 6fr;
+    max-width: 1020px; margin: 0 auto; overflow: hidden;
+    background: #fff; border: 1px solid var(--kss-border);
+    border-radius: 28px; box-shadow: var(--kss-shadow-lg);
+}
+
+.auth-aside {
+    position: relative; overflow: hidden; color: #fff;
+    display: flex; flex-direction: column; justify-content: center; gap: 1.5rem;
+    padding: 2.6rem 2.2rem; background: var(--kss-gradient);
+}
+.auth-aside::before, .auth-aside::after {
+    content: ""; position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .09); pointer-events: none;
+}
+.auth-aside::before { width: 300px; height: 300px; top: -110px; right: -110px; animation: kssFloat 10s ease-in-out infinite; }
+.auth-aside::after { width: 220px; height: 220px; bottom: -90px; left: -70px; animation: kssFloat 12s ease-in-out infinite reverse; }
+.auth-aside-emoji {
+    position: relative; font-size: 4rem; line-height: 1;
+    filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .25));
+    animation: kssFloatY 5s ease-in-out infinite;
+}
+.auth-aside h2 { font-size: 1.7rem; margin-bottom: .5rem; }
+.auth-aside p { color: rgba(255, 255, 255, .85); }
+.auth-points li { display: flex; gap: .7rem; margin-bottom: .55rem; font-size: .92rem; }
+.auth-points i { margin-top: .25rem; color: #ffd08a; }
+
+.auth-card { padding: 2.6rem clamp(1.4rem, 4vw, 3rem); }
+.auth-card .form-label, .kss-card .form-label { font-weight: 600; font-size: .88rem; }
+.auth-card .form-control-lg { border-radius: 14px; font-size: 1rem; }
+.kss-card .form-control { border-radius: 12px; }
+
+@media (max-width: 991.98px) {
+    .auth-shell { grid-template-columns: 1fr; max-width: 560px; }
+    .auth-aside { display: none; }
+}
+
+/* ---------- Password field: show/hide button + strength meter ---------- */
+.kss-password { position: relative; }
+.kss-password .form-control { padding-right: 3rem; }
+.kss-password-toggle {
+    position: absolute; top: 0; right: 0; height: 100%; width: 3rem;
+    display: grid; place-items: center; border: 0; background: transparent; color: var(--kss-muted);
+}
+.kss-password-toggle:hover { color: var(--kss-primary); }
+.kss-password .invalid-feedback { position: absolute; top: 100%; left: 0; }
+.kss-password:has(.invalid-feedback) { margin-bottom: 1.4rem; }
+
+.kss-strength { display: flex; align-items: center; gap: .7rem; margin-top: .55rem; min-height: 1.1rem; }
+.kss-strength-track { flex: 1; height: 6px; overflow: hidden; border-radius: 99px; background: var(--kss-border); }
+.kss-strength-bar { display: block; width: 0; height: 100%; border-radius: 99px; transition: width .3s var(--kss-ease), background .3s; }
+.kss-strength-bar.s0 { width: 15%; background: #dc2626; }
+.kss-strength-bar.s1 { width: 30%; background: #ef4444; }
+.kss-strength-bar.s2 { width: 55%; background: #f59e0b; }
+.kss-strength-bar.s3 { width: 78%; background: #84cc16; }
+.kss-strength-bar.s4 { width: 100%; background: #16a34a; }
+.kss-strength-label { min-width: 62px; text-align: right; font-weight: 600; color: var(--kss-muted); }
+
+/* ---------- My Account ---------- */
+.account-side { position: sticky; top: 110px; padding: 1.5rem; text-align: center; }
+.account-avatar {
+    width: 76px; height: 76px; margin: 0 auto 1rem; display: grid; place-items: center;
+    border-radius: 50%; color: #fff; font-family: var(--kss-font-heading); font-size: 2rem; font-weight: 700;
+    background: var(--kss-gradient); box-shadow: 0 10px 22px rgba(19, 138, 79, .35);
+}
+.account-nav { display: flex; flex-direction: column; gap: .3rem; margin-top: 1rem; text-align: left; }
+.account-nav a, .account-logout {
+    display: flex; align-items: center; gap: .7rem; width: 100%;
+    padding: .65rem .9rem; border: 0; border-radius: 12px; background: transparent;
+    color: var(--kss-ink); font-size: .92rem; font-weight: 500; text-align: left;
+    transition: background .2s, color .2s;
+}
+.account-nav a:hover { background: var(--kss-primary-soft); color: var(--kss-primary); }
+.account-nav a.active { background: var(--kss-primary-soft); color: var(--kss-primary-dark); font-weight: 600; }
+.account-nav i { width: 18px; text-align: center; }
+.account-badge {
+    margin-left: auto; min-width: 24px; padding: .1rem .5rem; border-radius: 999px;
+    background: var(--kss-primary); color: #fff; font-size: .72rem; font-weight: 700; text-align: center;
+}
+.account-logout { color: #b91c1c; cursor: pointer; }
+.account-logout:hover { background: #fef2f2; }
+
+@media (max-width: 991.98px) {
+    .account-side { position: static; }
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Khan Super Store">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1f8e9"/>
+      <stop offset="1" stop-color="#dcedc8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#g)"/>
+  <g fill="none" stroke="#2e7d32" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 170h160l-16 110a20 20 0 0 1-20 17H156a20 20 0 0 1-20-17z"/>
+    <path d="M160 170a40 40 0 0 1 80 0"/>
+  </g>
+  <text x="200" y="345" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#2e7d32">Khan Super Store</text>
+</svg>

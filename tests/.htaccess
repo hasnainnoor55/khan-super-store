@@ -1,0 +1,6 @@
+# Block sensitive files if the project folder is ever served directly (the real fix is: document root = public/)
+<IfModule mod_authz_core.c>
+    <FilesMatch "(^\.env|^\.git|^artisan$|^composer\.(json|lock)$|^package(-lock)?\.json$|^phpunit\.xml$|\.(sql|log)$)">
+        Require all denied
+    </FilesMatch>
+</IfModule>

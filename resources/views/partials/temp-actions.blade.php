@@ -1,0 +1,1 @@
+{{-- Nothing temporary is left: Add to Cart (Step 11) and Wishlist (Step 21) are real now. --}}
