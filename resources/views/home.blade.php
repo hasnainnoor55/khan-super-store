@@ -6,9 +6,29 @@
     <link href="{{ asset('css/home.css') }}?v={{ @filemtime(public_path('css/home.css')) }}" rel="stylesheet">
 @endpush
 
+@push('late')
+    <link href="{{ asset('css/home-premium.css') }}?v={{ @filemtime(public_path('css/home-premium.css')) }}" rel="stylesheet">
+@endpush
+
 @section('content')
 @php
-    $waLink = 'https://wa.me/' . config('store.whatsapp') . '?text=' . rawurlencode('Assalam o Alaikum! I would like to order from Khan Super Store.');
+    $waReady = \App\Support\WhatsApp::isConfigured();
+    $waLink = \App\Support\WhatsApp::url('Assalam o Alaikum! I would like to order from Khan Super Store.');
+    $freeFrom = (float) config('store.free_delivery_above');
+
+    // The product shelf only shows tabs that have products
+    $shelves = collect([
+        ['id' => 'featured', 'label' => 'Featured', 'items' => $featured],
+        ['id' => 'bestsellers', 'label' => 'Best sellers', 'items' => $bestSellers],
+        ['id' => 'new', 'label' => 'New arrivals', 'items' => $newArrivals],
+    ])->filter(fn ($shelf) => $shelf['items']->isNotEmpty())->values();
+
+    $offers = [
+        ['green', '🛒', 'Weekend Grocery Sale', 'Stock up your kitchen for the weekend with our most popular essentials.', route('shop', ['featured' => 1]), 'Shop featured'],
+        ['orange', '🔥', 'Fresh Deals Every Day', 'New products and discounts are added regularly. Check back daily.', route('shop', ['sort' => 'newest']), 'See what is new'],
+        ['blue', '🏷️', 'Special Discounts', $maxDiscount > 0 ? "Save up to {$maxDiscount}% on selected products." : 'Hand-picked products at reduced prices.', route('shop', ['discount' => 1]), 'Shop discounts'],
+        ['brown', '📦', 'Buy More, Save More', $freeFrom > 0 ? 'Order Rs. ' . number_format($freeFrom, 0) . ' or more and your delivery is free.' : 'Fill your cart with monthly essentials and make the most of every order.', route('offers'), 'See all offers'],
+    ];
 @endphp
 
 {{-- ===================== HERO ===================== --}}
@@ -36,6 +56,15 @@
                     <li><i class="fa-solid fa-circle-check"></i> Cash on Delivery</li>
                     <li><i class="fa-solid fa-circle-check"></i> Quality products</li>
                 </ul>
+
+                @if ($categories->isNotEmpty())
+                    <div class="hero-cats" data-reveal="fade-in" data-delay="550">
+                        <span class="hero-cats-label">Popular</span>
+                        @foreach ($categories->take(5) as $category)
+                            <a href="{{ route('categories.show', $category->slug) }}" class="hero-cat"><span aria-hidden="true">{{ $category->icon }}</span> {{ $category->name }}</a>
+                        @endforeach
+                    </div>
+                @endif
             </div>
 
             <div class="col-lg-6" data-reveal="zoom-in" data-delay="200">
@@ -61,7 +90,7 @@
     </div>
 
     <div class="hero-wave" aria-hidden="true">
-        <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 40 C240 90 480 0 720 30 C960 60 1200 90 1440 30 V80 H0 Z" fill="#f6faf7"/></svg>
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 40 C240 90 480 0 720 30 C960 60 1200 90 1440 30 V80 H0 Z" fill="#faf8f3"/></svg>
     </div>
 </section>
 
@@ -73,10 +102,10 @@
                 ['fa-truck-fast', 'Home Delivery', 'Groceries delivered to your door'],
                 ['fa-seedling', 'Quality Products', 'Everyday essentials you can trust'],
                 ['fa-tags', 'Great Prices', 'Fair prices and regular discounts'],
-                ['fa-headset', 'Easy Support', 'Order online or on WhatsApp'],
+                ['fa-headset', 'Easy Support', $waReady ? 'Order online or on WhatsApp' : 'Order online, we are here to help'],
             ] as $i => [$icon, $title, $text])
                 <div class="col-6 col-lg-3" data-reveal="slide-up" data-delay="{{ $i * 90 }}">
-                    <div class="feature-card glass">
+                    <div class="feature-card">
                         <span class="feature-icon"><i class="fa-solid {{ $icon }}"></i></span>
                         <div>
                             <h3>{{ $title }}</h3>
@@ -93,10 +122,13 @@
 @if ($categories->isNotEmpty())
 <section class="kss-section" id="categories">
     <div class="container">
-        <div class="text-center mb-5" data-reveal="slide-up">
-            <span class="section-eyebrow">Browse by category</span>
-            <h2 class="section-title">Shop by Category</h2>
-            <p class="section-subtitle mx-auto">From daily staples to sweet treats and household essentials, everything for your home in one place.</p>
+        <div class="section-head" data-reveal="slide-up">
+            <div>
+                <span class="section-eyebrow">Browse by category</span>
+                <h2 class="section-title">Shop by Category</h2>
+                <p class="section-subtitle mb-0">From daily staples to sweet treats and household essentials, everything for your home in one place.</p>
+            </div>
+            <a href="{{ route('categories.index') }}" class="section-link">All categories <i class="fa-solid fa-arrow-right"></i></a>
         </div>
 
         <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 g-lg-4">
@@ -110,22 +142,41 @@
 </section>
 @endif
 
-{{-- ===================== FEATURED PRODUCTS ===================== --}}
-@if ($featured->isNotEmpty())
+{{-- ===================== PRODUCT SHELF ===================== --}}
+@if ($shelves->isNotEmpty())
 <section class="kss-section pt-0" id="featured-products">
     <div class="container">
-        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4" data-reveal="slide-up">
+        <div class="section-head" data-reveal="slide-up">
             <div>
                 <span class="section-eyebrow">Our picks</span>
-                <h2 class="section-title mb-0">Featured Products</h2>
+                <h2 class="section-title">Products You Will Love</h2>
             </div>
-            <a href="{{ route('shop', ['featured' => 1]) }}" class="btn btn-kss-outline btn-sm">View all <i class="fa-solid fa-arrow-right"></i></a>
+
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <ul class="nav nav-pills shelf-tabs" role="tablist">
+                    @foreach ($shelves as $shelf)
+                        <li class="nav-item" role="presentation">
+                            <button type="button" class="nav-link {{ $loop->first ? 'active' : '' }}"
+                                    id="shelf-tab-{{ $shelf['id'] }}" role="tab"
+                                    data-bs-toggle="pill" data-bs-target="#shelf-{{ $shelf['id'] }}"
+                                    aria-controls="shelf-{{ $shelf['id'] }}" aria-selected="{{ $loop->first ? 'true' : 'false' }}">{{ $shelf['label'] }}</button>
+                        </li>
+                    @endforeach
+                </ul>
+                <a href="{{ route('shop') }}" class="section-link">View all <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
         </div>
 
-        <div class="row row-cols-2 row-cols-lg-4 g-3 g-lg-4">
-            @foreach ($featured as $product)
-                <div class="col" data-reveal="zoom-in" data-delay="{{ ($loop->index % 4) * 90 }}">
-                    @include('partials.product-card', ['product' => $product])
+        <div class="tab-content">
+            @foreach ($shelves as $shelf)
+                <div class="tab-pane fade {{ $loop->first ? 'show active' : '' }}" id="shelf-{{ $shelf['id'] }}" role="tabpanel" aria-labelledby="shelf-tab-{{ $shelf['id'] }}" tabindex="0">
+                    <div class="row row-cols-2 row-cols-lg-4 g-3 g-lg-4">
+                        @foreach ($shelf['items'] as $product)
+                            <div class="col">
+                                @include('partials.product-card', ['product' => $product])
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
             @endforeach
         </div>
@@ -136,33 +187,31 @@
 {{-- ===================== OFFERS ===================== --}}
 <section class="kss-section pt-0" id="offers">
     <div class="container">
-        <div class="text-center mb-5" data-reveal="slide-up">
-            <span class="section-eyebrow">Offers &amp; deals</span>
-            <h2 class="section-title">Save More on Everyday Shopping</h2>
+        <div class="section-head" data-reveal="slide-up">
+            <div>
+                <span class="section-eyebrow">Offers &amp; deals</span>
+                <h2 class="section-title mb-0">Save More on Everyday Shopping</h2>
+            </div>
+            <a href="{{ route('offers') }}" class="section-link">All offers <i class="fa-solid fa-arrow-right"></i></a>
         </div>
 
         <div class="row g-3 g-lg-4">
-            @foreach ([
-                ['green', '🛒', 'Weekend Grocery Sale', 'Stock up your kitchen for the weekend with great savings on daily essentials.'],
-                ['orange', '🔥', 'Fresh Deals Every Day', 'New discounted items are added regularly. Check back daily for fresh deals.'],
-                ['blue', '🏷️', 'Special Discounts', 'Hand-picked products at reduced prices, ready to add to your cart.'],
-                ['brown', '📦', 'Buy More, Save More', 'Fill your cart with monthly essentials and make the most of every order.'],
-            ] as $i => [$tone, $emoji, $title, $text])
+            @foreach ($offers as $i => [$tone, $emoji, $title, $text, $url, $cta])
                 <div class="col-md-6 col-lg-3" data-reveal="slide-up" data-delay="{{ $i * 100 }}">
-                    <a href="{{ route('shop', ['discount' => 1]) }}" class="offer-card offer--{{ $tone }} kss-tilt" data-tilt="6">
-                        <span class="offer-emoji">{{ $emoji }}</span>
+                    <a href="{{ $url }}" class="offer-card offer--{{ $tone }} kss-tilt" data-tilt="6">
+                        <span class="offer-emoji" aria-hidden="true">{{ $emoji }}</span>
                         <h3>{{ $title }}</h3>
                         <p>{{ $text }}</p>
-                        <span class="offer-link">Shop deals <i class="fa-solid fa-arrow-right"></i></span>
+                        <span class="offer-link">{{ $cta }} <i class="fa-solid fa-arrow-right"></i></span>
                     </a>
                 </div>
             @endforeach
         </div>
 
         @if ($deals->isNotEmpty())
-            <div class="d-flex justify-content-between align-items-end mt-5 mb-4" data-reveal="slide-up">
+            <div class="section-head deals-head" data-reveal="slide-up">
                 <h3 class="h4 mb-0">Hot Deals</h3>
-                <a href="{{ route('shop', ['discount' => 1]) }}" class="small fw-semibold">See all deals <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="{{ route('shop', ['discount' => 1]) }}" class="section-link">See all deals <i class="fa-solid fa-arrow-right"></i></a>
             </div>
             <div class="row row-cols-2 row-cols-lg-4 g-3 g-lg-4">
                 @foreach ($deals as $product)
@@ -178,14 +227,14 @@
 {{-- ===================== CHOCOLATES ===================== --}}
 @if ($chocolates->isNotEmpty())
 <section class="choco-section">
-    <span class="choco-float" style="left:4%;top:12%" data-parallax="0.1">🍫</span>
-    <span class="choco-float" style="right:6%;top:46%;animation-delay:1.5s" data-parallax="-0.08">🍫</span>
-    <span class="choco-float" style="left:44%;bottom:4%;animation-delay:3s;font-size:2.2rem">🍬</span>
+    <span class="choco-float" style="left:4%;top:12%" data-parallax="0.1" aria-hidden="true">🍫</span>
+    <span class="choco-float" style="right:6%;top:46%;animation-delay:1.5s" data-parallax="-0.08" aria-hidden="true">🍫</span>
+    <span class="choco-float" style="left:44%;bottom:4%;animation-delay:3s;font-size:2.2rem" aria-hidden="true">🍬</span>
 
     <div class="container position-relative">
-        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4" data-reveal="slide-up">
+        <div class="section-head" data-reveal="slide-up">
             <div>
-                <span class="section-eyebrow text-warning">Sweet treats</span>
+                <span class="section-eyebrow text-lime">Sweet treats</span>
                 <h2 class="section-title text-white mb-1">Chocolate Paradise</h2>
                 <p class="mb-0 text-white-50">Your favourite chocolate bars, ready for gifting, sharing or a little self-care.</p>
             </div>
@@ -204,7 +253,7 @@
 @endif
 
 {{-- ===================== STATS ===================== --}}
-<section class="kss-section">
+<section class="stats-band">
     <div class="container">
         <div class="row g-4 text-center">
             <div class="col-4" data-reveal="zoom-in">
@@ -221,7 +270,7 @@
 </section>
 
 {{-- ===================== ABOUT ===================== --}}
-<section class="kss-section pt-0" id="about">
+<section class="kss-section" id="about">
     <div class="container">
         <div class="row align-items-center g-5">
             <div class="col-lg-6" data-reveal="slide-right">
@@ -251,6 +300,8 @@
                         {{ config('store.address') }}
                     </div>
                 </div>
+
+                <a href="{{ route('about') }}" class="section-link mt-3">More about us <i class="fa-solid fa-arrow-right"></i></a>
             </div>
         </div>
     </div>
@@ -265,12 +316,10 @@
         </div>
         <div class="d-flex flex-wrap gap-2">
             <a href="{{ route('shop') }}" class="btn btn-kss-accent btn-lg">Shop Now</a>
-            <a href="{{ $waLink }}" target="_blank" rel="noopener" class="btn btn-kss-outline btn-lg"><i class="fa-brands fa-whatsapp"></i> Order on WhatsApp</a>
+            @if ($waReady)
+                <a href="{{ $waLink }}" target="_blank" rel="noopener" class="btn btn-kss-outline btn-lg"><i class="fa-brands fa-whatsapp"></i> Order on WhatsApp</a>
+            @endif
         </div>
     </div>
 </section>
 @endsection
-
-@push('scripts')
-    @include('partials.temp-actions')
-@endpush

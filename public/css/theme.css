@@ -1,0 +1,154 @@
+/* =====================================================================
+   KHAN SUPER STORE: premium theme (redesign, phase 2)
+   Loaded LAST on every page, so it overrides the older colours.
+   To go back to the old look, remove the <link> to this file.
+   ===================================================================== */
+
+:root {
+    /* brand */
+    --kss-primary: #0f6b46;
+    --kss-primary-dark: #07432c;
+    --kss-primary-soft: #e6f3ec;
+    --kss-lime: #a6d936;
+    --kss-lime-dark: #5c7f12;
+    --kss-lime-soft: #f2f9dc;
+    --kss-accent: var(--kss-lime);
+    --kss-accent-dark: var(--kss-lime-dark);
+
+    /* surfaces and text */
+    --kss-ink: #1f2421;
+    --kss-muted: #66706a;
+    --kss-bg: #faf8f3;
+    --kss-card: #ffffff;
+    --kss-border: #e8e4da;
+
+    /* shape */
+    --kss-radius: 14px;
+    --kss-radius-sm: 10px;
+
+    /* depth: quiet, realistic shadows */
+    --kss-shadow-sm: 0 1px 2px rgba(31, 36, 33, .05), 0 4px 12px rgba(31, 36, 33, .05);
+    --kss-shadow: 0 2px 4px rgba(31, 36, 33, .04), 0 12px 28px rgba(31, 36, 33, .09);
+    --kss-shadow-lg: 0 4px 8px rgba(31, 36, 33, .05), 0 24px 56px rgba(31, 36, 33, .16);
+
+    --kss-gradient: linear-gradient(135deg, #0f6b46 0%, #0a5237 100%);
+    --kss-gradient-accent: linear-gradient(135deg, #b6e24a 0%, #98cc2a 100%);
+
+    --kss-font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --kss-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* Bootstrap */
+    --bs-primary: #0f6b46;
+    --bs-primary-rgb: 15, 107, 70;
+    --bs-link-color: #0f6b46;
+    --bs-link-hover-color: #07432c;
+    --bs-body-color: #1f2421;
+    --bs-border-color: #e8e4da;
+    --bs-body-font-family: var(--kss-font-body);
+}
+
+/* ---------- Base ---------- */
+body { background: var(--kss-bg); color: var(--kss-ink); }
+h1, h2, h3, h4, h5, h6 { font-family: var(--kss-font-heading); font-weight: 700; letter-spacing: -.02em; }
+::selection { background: var(--kss-primary); color: #fff; }
+
+/* Clear keyboard focus (emerald ring with a gap; lime on dark areas) */
+:focus-visible { outline: 3px solid var(--kss-primary); outline-offset: 3px; }
+.kss-footer :focus-visible, .kss-topbar :focus-visible, .admin-sidebar :focus-visible { outline-color: var(--kss-lime); }
+
+.section-eyebrow { color: var(--kss-lime-dark); letter-spacing: .14em; }
+.section-title { letter-spacing: -.025em; }
+
+/* ---------- Buttons ---------- */
+.btn-kss {
+    background: var(--kss-gradient); color: #fff;
+    box-shadow: 0 1px 2px rgba(7, 67, 44, .25), 0 8px 18px rgba(15, 107, 70, .22);
+}
+.btn-kss:hover { color: #fff; box-shadow: 0 2px 4px rgba(7, 67, 44, .25), 0 12px 26px rgba(15, 107, 70, .3); }
+
+.btn-kss-accent {
+    background: var(--kss-gradient-accent); color: #1c2a05;
+    box-shadow: 0 1px 2px rgba(92, 127, 18, .3), 0 8px 18px rgba(152, 204, 42, .3);
+}
+.btn-kss-accent:hover { color: #1c2a05; box-shadow: 0 2px 4px rgba(92, 127, 18, .3), 0 12px 26px rgba(152, 204, 42, .4); }
+
+.btn-kss-outline { color: var(--kss-primary); border-color: var(--kss-primary); background: #fff; }
+.btn-kss-outline:hover, .btn-kss-outline.show { background: var(--kss-primary); border-color: var(--kss-primary); color: #fff; }
+
+/* ---------- Cards ---------- */
+.kss-card, .kss-product, .kss-cat { border-color: var(--kss-border); border-radius: var(--kss-radius); box-shadow: var(--kss-shadow-sm); }
+.kss-product:hover, .kss-cat:hover { border-color: rgba(15, 107, 70, .28); }
+.kss-product::after, .kss-cat::after {
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, .38), transparent 45%);
+}
+.kss-product-media { background: linear-gradient(180deg, #fdfcf8, #f4f1e8); }
+
+/* ---------- Badges ---------- */
+.kss-discount { background: var(--kss-ink); color: #d4f56b; box-shadow: 0 4px 10px rgba(31, 36, 33, .25); }
+.kss-badge { background: var(--kss-gradient-accent); color: #1c2a05; }
+.admin-tag--alert { background: var(--kss-lime); color: #1c2a05; }
+
+/* ---------- Top bar, header, navigation ---------- */
+.kss-topbar { background: #14201a; color: #d6e2da; }
+.kss-topbar a { color: #d6e2da; }
+.kss-topbar a:hover { color: var(--kss-lime); }
+
+.kss-header {
+    background: rgba(250, 248, 243, .9); border-bottom-color: var(--kss-border);
+    -webkit-backdrop-filter: saturate(160%) blur(10px); backdrop-filter: saturate(160%) blur(10px);
+}
+.kss-header.scrolled { background: rgba(250, 248, 243, .97); }
+.kss-navbar .nav-link::before { height: 3px; background: var(--kss-lime); }
+.kss-brand-mark { box-shadow: 0 6px 14px rgba(15, 107, 70, .3); }
+.kss-icon-btn { border-color: var(--kss-border); }
+.kss-icon-btn:hover { background: var(--kss-primary-soft); color: var(--kss-primary); }
+.kss-dropdown { border-radius: var(--kss-radius-sm); }
+
+/* ---------- Forms ---------- */
+.form-control, .form-select { border-color: #ddd8cb; border-radius: var(--kss-radius-sm); }
+.form-control:focus, .form-select:focus { border-color: var(--kss-primary); box-shadow: 0 0 0 .22rem rgba(166, 217, 54, .35); }
+.form-check-input:checked { background-color: var(--kss-primary); border-color: var(--kss-primary); }
+.kss-search-form:focus-within { box-shadow: 0 0 0 .22rem rgba(166, 217, 54, .35); }
+
+/* ---------- Footer (quiet, dark emerald) ---------- */
+.kss-footer { background: #0c241a; animation: none; border-radius: 28px 28px 0 0; }
+.kss-footer::before { background: var(--kss-lime); opacity: .1; }
+.kss-footer::after { background: #1f9a64; opacity: .14; }
+.kss-footer-title::after { background: var(--kss-lime); }
+.kss-footer-contact i { color: var(--kss-lime); }
+.kss-social a:hover { background: var(--kss-lime); color: #1c2a05; }
+
+/* ---------- Homepage hero and offers ---------- */
+.hero {
+    background:
+        radial-gradient(900px 480px at 88% 6%, rgba(166, 217, 54, .22), transparent 60%),
+        radial-gradient(800px 480px at 4% 94%, rgba(15, 107, 70, .1), transparent 60%),
+        linear-gradient(180deg, #fbf9f4, #f3efe4);
+}
+.hero-blob--1 { background: linear-gradient(135deg, rgba(15, 107, 70, .14), rgba(15, 107, 70, .01)); }
+.hero-blob--2 { background: rgba(166, 217, 54, .18); }
+.hero-disc {
+    background: radial-gradient(circle at 30% 25%, #fff, #eef5e4 55%, #dcebc6);
+    box-shadow: inset 0 -24px 60px rgba(15, 107, 70, .12), 0 40px 80px rgba(15, 107, 70, .16);
+}
+.hero-ring { border-color: rgba(15, 107, 70, .2); }
+.hero-wave svg path { fill: #faf8f3; }
+.text-gradient { background: linear-gradient(90deg, #0f6b46, #6a9a1a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.offer--green, .tone-green { background: var(--kss-gradient); }
+.offer--orange, .tone-orange { background: var(--kss-gradient-accent); }
+.offer--orange, .offer--orange:hover, .tone-orange, .tone-orange:hover { color: #1c2a05; }
+.offer--blue, .tone-blue { background: linear-gradient(135deg, #1c3b2d, #102319); }
+.offer--brown, .tone-brown { background: linear-gradient(135deg, #2a2f2b, #1f2421); }
+
+/* ---------- Admin panel colours (details come in the admin phase) ---------- */
+.admin-body { background: #f5f3ec; }
+.admin-sidebar { background: linear-gradient(180deg, #0c241a, #071810); }
+.admin-nav a.active { background: var(--kss-primary); box-shadow: inset 3px 0 0 var(--kss-lime); }
+.admin-topbar { background: rgba(250, 248, 243, .92); }
+
+/* ---------- Reduced motion: no tilt, no floating ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .kss-tilt, .kss-tilt:hover { --ty: 0px; --rx: 0deg; --ry: 0deg; }
+    .hero-item .hero-float, .kss-art-emoji, .offer-emoji, .offer-big .offer-emoji { animation: none; }
+}

@@ -1,0 +1,267 @@
+/* =====================================================================
+   KHAN SUPER STORE: premium homepage (UI-3)
+   Loaded after theme.css through @stack('late').
+   ===================================================================== */
+
+/* ---------- Section rhythm ---------- */
+.kss-section {
+    padding: 4.5rem 0;
+}
+
+.section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.section-head .section-title {
+    margin-bottom: .35rem;
+}
+
+.section-head .section-subtitle {
+    max-width: 560px;
+}
+
+.section-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--kss-primary);
+}
+
+.section-link i {
+    transition: transform .25s var(--kss-ease);
+}
+
+.section-link:hover {
+    color: var(--kss-primary-dark);
+}
+
+.section-link:hover i {
+    transform: translateX(4px);
+}
+
+.text-lime {
+    color: var(--kss-lime) !important;
+}
+
+.deals-head {
+    margin-top: 3.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    padding: 3rem 0 6.5rem;
+}
+
+.hero h1 {
+    font-size: clamp(2.3rem, 5vw, 3.9rem);
+    line-height: 1.05;
+    letter-spacing: -.035em;
+    font-weight: 800;
+}
+
+.hero-eyebrow {
+    color: var(--kss-primary-dark);
+}
+
+.hero-eyebrow i {
+    color: var(--kss-lime-dark);
+}
+
+.hero-lead {
+    max-width: 500px;
+}
+
+.hero-points i {
+    color: var(--kss-primary);
+}
+
+.hero-cats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    margin-top: 1.6rem;
+}
+
+.hero-cats-label {
+    margin-right: .25rem;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--kss-muted);
+}
+
+.hero-cat {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .4rem .85rem;
+    border: 1px solid var(--kss-border);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--kss-ink);
+    font-size: .84rem;
+    font-weight: 600;
+    transition: transform .25s var(--kss-ease), border-color .2s, color .2s, box-shadow .25s;
+}
+
+.hero-cat:hover {
+    transform: translateY(-2px);
+    border-color: var(--kss-primary);
+    color: var(--kss-primary);
+    box-shadow: var(--kss-shadow-sm);
+}
+
+/* ---------- Feature strip ---------- */
+.feature-strip {
+    margin-top: -3rem;
+}
+
+.feature-card {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    height: 100%;
+    padding: 1.1rem 1.2rem;
+    background: #fff;
+    border: 1px solid var(--kss-border);
+    border-radius: var(--kss-radius);
+    box-shadow: var(--kss-shadow);
+}
+
+.feature-icon {
+    background: var(--kss-lime-soft);
+    color: var(--kss-lime-dark);
+}
+
+/* ---------- Product shelf tabs ---------- */
+.shelf-tabs {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    gap: .25rem;
+    padding: .3rem;
+    border: 1px solid var(--kss-border);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: var(--kss-shadow-sm);
+}
+
+.shelf-tabs .nav-link {
+    border-radius: 999px;
+    padding: .5rem 1.1rem;
+    white-space: nowrap;
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--kss-muted);
+    transition: color .2s, background .2s;
+}
+
+.shelf-tabs .nav-link:hover {
+    color: var(--kss-primary);
+}
+
+.shelf-tabs .nav-link.active {
+    background: var(--kss-primary);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(15, 107, 70, .3);
+}
+
+@media (max-width: 575.98px) {
+    .shelf-tabs {
+        max-width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .shelf-tabs::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* ---------- Offers ---------- */
+.offer-card {
+    min-height: 236px;
+    border-radius: var(--kss-radius);
+}
+
+.offer-link i {
+    transition: transform .25s var(--kss-ease);
+}
+
+.offer-card:hover .offer-link i {
+    transform: translateX(5px);
+}
+
+/* ---------- Chocolates ---------- */
+.choco-section {
+    margin: 1rem 1rem 0;
+    padding: 4rem 0;
+    border-radius: 28px;
+    background:
+        radial-gradient(900px 400px at 15% 0%, rgba(166, 217, 54, .14), transparent 60%),
+        linear-gradient(135deg, #2a1d15, #17100b);
+}
+
+.choco-section .section-head {
+    margin-bottom: 1.6rem;
+}
+
+@media (max-width: 575.98px) {
+    .choco-section {
+        margin-inline: .5rem;
+        border-radius: 22px;
+    }
+}
+
+/* ---------- Stats ---------- */
+.stats-band {
+    padding: 3.2rem 0;
+    background: #fff;
+    border-block: 1px solid var(--kss-border);
+}
+
+.stat-number {
+    background: var(--kss-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ---------- About ---------- */
+.about-list i {
+    color: var(--kss-primary);
+}
+
+.about-address {
+    background: var(--kss-primary-soft);
+    border-color: rgba(15, 107, 70, .15);
+}
+
+/* ---------- CTA ---------- */
+.cta-band {
+    border-radius: 24px;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 767.98px) {
+    .kss-section {
+        padding: 3.2rem 0;
+    }
+
+    .hero {
+        padding: 2rem 0 5.5rem;
+    }
+
+    .hero-cats-label {
+        width: 100%;
+    }
+}

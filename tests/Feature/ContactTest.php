@@ -58,10 +58,10 @@ class ContactTest extends TestCase
         $this->actingAs($this->makeAdmin());
 
         $this->get(route('admin.contacts.show', $contact->id))->assertOk()->assertSee('When will it come?');
-        $this->assertTrue($contact->fresh()->is_read, 'Opening a message marks it as read');
+                $this->assertTrue((bool) $contact->fresh()->is_read, 'Opening a message marks it as read');
 
         $this->patch(route('admin.contacts.toggle', $contact->id), ['value' => 0]);
-        $this->assertFalse($contact->fresh()->is_read);
+              $this->assertFalse((bool) $contact->fresh()->is_read);
 
         $this->delete(route('admin.contacts.destroy', $contact->id))->assertRedirect(route('admin.contacts.index'));
         $this->assertSame(0, Contact::count());

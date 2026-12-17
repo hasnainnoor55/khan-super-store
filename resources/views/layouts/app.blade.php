@@ -61,7 +61,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
           rel="stylesheet">
 
     {{-- Bootstrap --}}
@@ -85,6 +85,19 @@
     </script>
 
     @stack('head')
+
+        <link href="{{ asset('css/theme.css') }}?v={{ @filemtime(public_path('css/theme.css')) }}" rel="stylesheet">
+
+
+            <link href="{{ asset('css/shell.css') }}?v={{ @filemtime(public_path('css/shell.css')) }}" rel="stylesheet">
+
+
+                <link href="{{ asset('css/listing.css') }}?v={{ @filemtime(public_path('css/listing.css')) }}" rel="stylesheet">
+
+                    <link href="{{ asset('css/flow.css') }}?v={{ @filemtime(public_path('css/flow.css')) }}" rel="stylesheet">
+    <link href="{{ asset('css/account.css') }}?v={{ @filemtime(public_path('css/account.css')) }}" rel="stylesheet">
+
+                @stack('late')
 </head>
 
 <body>
@@ -179,6 +192,9 @@
 
 
            <script src="{{ asset('js/wishlist.js') }}?v={{ @filemtime(public_path('js/wishlist.js')) }}"></script>
+
+
+               <script src="{{ asset('js/shell.js') }}?v={{ @filemtime(public_path('js/shell.js')) }}"></script>
 
     @stack('scripts')
 

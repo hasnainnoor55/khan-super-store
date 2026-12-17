@@ -29,7 +29,9 @@
                     <p class="text-muted small mt-1 mb-3">Based on {{ $count }} {{ \Illuminate\Support\Str::plural('review', $count) }}</p>
 
                     @for ($star = 5; $star >= 1; $star--)
-                        @php($number = (int) ($distribution[$star] ?? 0))
+                       @php
+    $number = (int) ($distribution[$star] ?? 0);
+@endphp
                         <div class="review-bar">
                             <span>{{ $star }} <i class="fa-solid fa-star"></i></span>
                             <div class="progress" role="progressbar" aria-label="{{ $star }} star reviews" style="height: 8px;">

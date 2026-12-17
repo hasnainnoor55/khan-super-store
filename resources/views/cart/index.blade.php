@@ -6,7 +6,14 @@
     <meta name="robots" content="noindex, follow">
 @endpush
 
+@push('late')
+    <link href="{{ asset('css/flow.css') }}?v={{ @filemtime(public_path('css/flow.css')) }}" rel="stylesheet">
+@endpush
+
 @section('content')
+@php
+    $waReady = \App\Support\WhatsApp::isConfigured();
+@endphp
 
 <section class="page-hero">
     <div class="container position-relative">
@@ -23,7 +30,15 @@
     </div>
 </section>
 
-<section class="container py-4 pb-5" data-cart-page>
+<section class="container py-4 pb-5 cart-page" data-cart-page>
+
+    @unless ($lines->isEmpty())
+        <ol class="checkout-steps" aria-label="Checkout progress">
+            <li class="active"><span class="step-dot">1</span> Cart</li>
+            <li><span class="step-dot">2</span> Checkout</li>
+            <li><span class="step-dot">3</span> Order placed</li>
+        </ol>
+    @endunless
 
     @foreach ($notices as $notice)
         <div class="alert alert-warning d-flex align-items-start gap-2" role="alert">
@@ -50,13 +65,31 @@
 
             {{-- ============ Items ============ --}}
             <div class="col-lg-8">
+
+                @if ($summary['free_delivery']['enabled'])
+                    <div class="free-delivery" data-free-delivery>
+                        <p class="small" data-free-text>
+                            @if ($summary['free_delivery']['qualified'])
+                                🎉 You have unlocked <strong>free delivery</strong>!
+                            @else
+                                Add <strong>{{ $summary['free_delivery']['remaining_formatted'] }}</strong> more to get <strong>free delivery</strong>
+                            @endif
+                        </p>
+                        <div class="progress" role="progressbar" aria-label="Progress to free delivery" style="height: 8px;">
+                            <div class="progress-bar" data-free-bar style="width: {{ $summary['free_delivery']['percent'] }}%"></div>
+                        </div>
+                    </div>
+                @endif
+
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h2 class="h5 mb-0">Cart Items</h2>
                     <button type="button" class="cart-clear" data-cart-clear><i class="fa-regular fa-trash-can"></i> Clear cart</button>
                 </div>
 
                 @foreach ($lines as $line)
-                    @php($product = $line->product)
+                    @php
+                        $product = $line->product;
+                    @endphp
                     <article class="cart-line" data-cart-line data-id="{{ $product->id }}" data-qty="{{ $line->quantity }}">
                         <a href="{{ route('products.show', $product->slug) }}" class="cart-line-media" aria-label="{{ $product->name }}">
                             <x-media :src="$product->image ? $product->image_url : null"
@@ -100,21 +133,6 @@
                 <aside class="cart-summary kss-card">
                     <h2 class="h5 mb-3">Order Summary</h2>
 
-                    @if ($summary['free_delivery']['enabled'])
-                        <div class="free-delivery" data-free-delivery>
-                            <p class="mb-2 small" data-free-text>
-                                @if ($summary['free_delivery']['qualified'])
-                                    🎉 You have unlocked <strong>free delivery</strong>!
-                                @else
-                                    Add <strong>{{ $summary['free_delivery']['remaining_formatted'] }}</strong> more to get <strong>free delivery</strong>
-                                @endif
-                            </p>
-                            <div class="progress" role="progressbar" aria-label="Progress to free delivery" style="height: 8px;">
-                                <div class="progress-bar" data-free-bar style="width: {{ $summary['free_delivery']['percent'] }}%"></div>
-                            </div>
-                        </div>
-                    @endif
-
                     <dl class="cart-totals">
                         <div><dt>Items (<span data-sum="count">{{ $summary['count'] }}</span>)</dt><dd data-sum="subtotal">{{ $summary['subtotal_formatted'] }}</dd></div>
                         <div><dt>Delivery charges</dt><dd data-sum="delivery">{{ $summary['delivery_formatted'] }}</dd></div>
@@ -125,14 +143,11 @@
                         Proceed to Checkout <i class="fa-solid fa-arrow-right"></i>
                     </a>
 
-
-
-                                        <a href="{{ route('cart.whatsapp') }}" target="_blank" rel="noopener" class="btn btn-lg order-wa w-100 mt-2">
-                        <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
-                    </a>
-                    <p class="small text-muted text-center mt-2 mb-0">
-                        We will reply on WhatsApp to confirm. For an order you can track in <em>My Orders</em>, use Checkout.
-                    </p>
+                    @if ($waReady)
+                        <a href="{{ route('cart.whatsapp') }}" target="_blank" rel="noopener" class="btn btn-lg order-wa w-100 mt-2">
+                            <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+                        </a>
+                    @endif
 
                     <ul class="cart-points list-unstyled">
                         <li><i class="fa-solid fa-money-bill-wave"></i> Cash on Delivery</li>
@@ -140,6 +155,15 @@
                     </ul>
                 </aside>
             </div>
+        </div>
+
+        {{-- Phones: total and checkout always within reach --}}
+        <div class="cart-bar d-lg-none">
+            <div class="cart-bar-total">
+                <small>Total</small>
+                <strong data-sum="total">{{ $summary['total_formatted'] }}</strong>
+            </div>
+            <a href="{{ route('checkout.index') }}" class="btn btn-kss">Checkout <i class="fa-solid fa-arrow-right"></i></a>
         </div>
 
     @endif

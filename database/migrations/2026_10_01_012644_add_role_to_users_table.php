@@ -8,15 +8,19 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // The users table is created WITH a "role" column (create_users migration),
+        // so this must not add it a second time.
+        if (Schema::hasColumn('users', 'role')) {
+            return;
+        }
+
         Schema::table('users', function (Blueprint $table) {
-            $table->string('role')->default('customer')->after('email');
+            $table->string('role', 20)->default('customer')->after('email')->index();
         });
     }
 
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('role');
-        });
+        // Nothing to undo: the column belongs to the create_users migration.
     }
 };

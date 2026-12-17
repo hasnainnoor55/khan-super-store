@@ -1,0 +1,202 @@
+/* =====================================================================
+   KHAN SUPER STORE: auth, account, My Orders, wishlist (UI-7)
+   Loaded on every storefront page, after flow.css.
+   ===================================================================== */
+
+/* ---------- Login / Register / Forgot / Reset ---------- */
+.auth-section {
+    padding: 2.5rem 0 1rem;
+}
+
+.auth-shell {
+    border-color: var(--kss-border);
+    border-radius: 20px;
+    box-shadow: var(--kss-shadow-lg);
+}
+
+.auth-aside {
+    background: linear-gradient(160deg, #0f6b46 0%, #0a4a31 100%);
+}
+
+.auth-aside::before,
+.auth-aside::after {
+    background: rgba(166, 217, 54, .12);
+}
+
+.auth-aside h2 {
+    letter-spacing: -.02em;
+}
+
+.auth-points i {
+    color: var(--kss-lime);
+}
+
+.auth-card {
+    padding: 2.6rem clamp(1.4rem, 4vw, 3.2rem);
+}
+
+.auth-card h1 {
+    letter-spacing: -.025em;
+}
+
+.auth-card .form-control-lg {
+    padding: .8rem 1rem;
+    border-radius: 12px;
+}
+
+.kss-password-toggle {
+    border-radius: 0 12px 12px 0;
+}
+
+.kss-password-toggle:hover,
+.kss-password-toggle:focus-visible {
+    color: var(--kss-primary);
+}
+
+.kss-strength-bar.s2 {
+    background: #e8a317;
+}
+
+.kss-strength-bar.s3 {
+    background: var(--kss-lime-dark);
+}
+
+.kss-strength-bar.s4 {
+    background: var(--kss-primary);
+}
+
+/* ---------- My Account ---------- */
+.account-side {
+    top: 150px;
+    padding: 1.6rem;
+    border-radius: var(--kss-radius);
+}
+
+.account-avatar {
+    box-shadow: 0 10px 22px rgba(15, 107, 70, .3);
+}
+
+.account-nav a,
+.account-logout {
+    border-radius: 10px;
+}
+
+.account-nav a.active {
+    box-shadow: inset 3px 0 0 var(--kss-primary);
+}
+
+.account-badge {
+    background: var(--kss-primary);
+}
+
+.account-logout:hover {
+    background: #fdecea;
+}
+
+.kss-card .form-control {
+    border-radius: 10px;
+}
+
+@media (max-width: 991.98px) {
+    .account-side {
+        position: static;
+    }
+}
+
+/* ---------- My Orders: list ---------- */
+.order-row {
+    border-radius: var(--kss-radius);
+    transition: box-shadow .25s, transform .25s var(--kss-ease);
+}
+
+.order-row:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--kss-shadow);
+}
+
+.order-row-number {
+    color: var(--kss-ink);
+}
+
+.order-row-number:hover {
+    color: var(--kss-primary);
+}
+
+.order-thumb {
+    border-radius: 12px;
+}
+
+/* ---------- My Orders: status timeline ---------- */
+.status-track .dot {
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+}
+
+.status-track li+li::before {
+    top: 20px;
+    height: 4px;
+    border-radius: 2px;
+}
+
+.status-track li.done .dot {
+    border-color: var(--kss-primary);
+    background: var(--kss-primary);
+}
+
+.status-track li.done .label,
+.status-track li.current .label {
+    color: var(--kss-ink);
+}
+
+.status-track li.current .dot {
+    border-color: var(--kss-primary);
+    color: var(--kss-primary);
+    box-shadow: 0 0 0 6px rgba(15, 107, 70, .14);
+    animation: kssDotPulse2 2s ease-in-out infinite;
+}
+
+@keyframes kssDotPulse2 {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 4px rgba(15, 107, 70, .16);
+    }
+
+    50% {
+        box-shadow: 0 0 0 9px rgba(15, 107, 70, .07);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .status-track li:not(:last-child)::after {
+        left: 20px;
+        top: 44px;
+    }
+}
+
+.order-cancelled {
+    border-radius: var(--kss-radius-sm);
+}
+
+/* ---------- Wishlist ---------- */
+[data-wishlist-page] .btn[data-wishlist-clear]:hover {
+    border-color: #b42318;
+    background: #b42318;
+    color: #fff;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .status-track li.current .dot {
+        animation: none;
+    }
+
+    .order-row {
+        transition: none;
+    }
+
+    .order-row:hover {
+        transform: none;
+    }
+}

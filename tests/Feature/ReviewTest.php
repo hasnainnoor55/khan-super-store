@@ -91,6 +91,13 @@ class ReviewTest extends TestCase
         $this->placeOrder($customer, [[$product, 1]])->update(['status' => 'completed']);
         $this->post(route('reviews.save', $product->slug), ['rating' => 5, 'comment' => 'Very good']);
 
-        $this->get(route('products.show', $product->slug))->assertSee('Bilal K.')->assertSee('Verified purchase')->assertDontSee('Bilal Khan');
+             // Look at the page as a different customer: the header menu shows the viewer's own full name,
+        // but a review written by somebody else must only show "Bilal K."
+        $this->actingAs($this->makeCustomer(['name' => 'Other Viewer']));
+
+        $this->get(route('products.show', $product->slug))
+            ->assertSee('Bilal K.')
+            ->assertSee('Verified purchase')
+            ->assertDontSee('Bilal Khan');
     }
 }

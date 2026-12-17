@@ -7,15 +7,24 @@
     <link href="{{ asset('css/order.css') }}?v={{ @filemtime(public_path('css/order.css')) }}" rel="stylesheet">
 @endpush
 
+@push('late')
+    <link href="{{ asset('css/flow.css') }}?v={{ @filemtime(public_path('css/flow.css')) }}" rel="stylesheet">
+@endpush
+
 @section('content')
+@php
+    $waReady = \App\Support\WhatsApp::isConfigured();
+    $confettiColors = ['#0f6b46', '#a6d936', '#e8a317', '#1f2421', '#5c7f12'];
+@endphp
+
 <section class="container py-5">
     <div class="order-success">
 
         {{-- ============ Success banner ============ --}}
         <div class="success-hero" data-reveal="zoom-in">
             <div class="confetti" aria-hidden="true">
-                @for ($i = 0; $i < 14; $i++)
-                    <i style="--x: {{ ($i * 7 + 3) % 100 }}%; --d: {{ 2.2 + ($i % 5) * 0.35 }}s; --delay: {{ ($i % 7) * 0.12 }}s; --c: {{ ['#ff8a1f', '#138a4f', '#ffd23f', '#3b9cff', '#ef4444'][$i % 5] }}"></i>
+                @for ($i = 0; $i < 12; $i++)
+                    <i style="--x: {{ ($i * 8 + 4) % 100 }}%; --d: {{ 2.4 + ($i % 5) * 0.35 }}s; --delay: {{ ($i % 6) * 0.14 }}s; --c: {{ $confettiColors[$i % 5] }}"></i>
                 @endfor
             </div>
 
@@ -39,8 +48,18 @@
             </div>
         </div>
 
-        {{-- ============ Details ============ --}}
+        {{-- ============ What happens next ============ --}}
         <div class="kss-card ord-card" data-reveal="slide-up">
+            <h2 class="h6 mb-3">What happens next</h2>
+            <ol class="next-steps list-unstyled mb-0">
+                <li><span class="next-dot">1</span><div><strong>We confirm your order</strong><span>Our team may call or message you on {{ $order->phone }}.</span></div></li>
+                <li><span class="next-dot">2</span><div><strong>We prepare and send it</strong><span>You can follow every step in My Orders.</span></div></li>
+                <li><span class="next-dot">3</span><div><strong>Pay on delivery</strong><span>Keep {{ $order->formatted_total }} ready in cash.</span></div></li>
+            </ol>
+        </div>
+
+        {{-- ============ Details ============ --}}
+        <div class="kss-card ord-card mt-4" data-reveal="slide-up">
             <div class="row g-3 order-meta">
                 <div class="col-6 col-md-3"><span>Customer</span><strong>{{ $order->customer_name }}</strong></div>
                 <div class="col-6 col-md-3"><span>Date</span><strong>{{ $order->created_at->format('d M Y, h:i A') }}</strong></div>
@@ -111,7 +130,9 @@
         <div class="d-flex flex-wrap justify-content-center gap-3 mt-4" data-reveal="slide-up">
             <a href="{{ route('orders.show', $order) }}" class="btn btn-kss btn-lg"><i class="fa-solid fa-box-open"></i> View My Order</a>
             <a href="{{ route('shop') }}" class="btn btn-kss-outline btn-lg"><i class="fa-solid fa-basket-shopping"></i> Continue Shopping</a>
-            <a href="{{ $order->whatsappUrl() }}" target="_blank" rel="noopener" class="btn btn-lg order-wa"><i class="fa-brands fa-whatsapp"></i> Order on WhatsApp</a>
+            @if ($waReady)
+                <a href="{{ $order->whatsappUrl() }}" target="_blank" rel="noopener" class="btn btn-lg order-wa"><i class="fa-brands fa-whatsapp"></i> Order on WhatsApp</a>
+            @endif
         </div>
     </div>
 </section>

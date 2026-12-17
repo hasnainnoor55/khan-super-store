@@ -1,45 +1,17 @@
+{{-- Usage: @include('partials.qty-stepper', ['max' => $product->stock, 'value' => 1, 'disabled' => $isOut]) --}}
 @php
-    $value = $value ?? 1;
-    $max = $max ?? 99;
+    $max = max(1, (int) ($max ?? 1));
+    $value = min(max(1, (int) ($value ?? 1)), $max);
     $disabled = $disabled ?? false;
-    $productId = $productId ?? null;
 @endphp
 
-<div
-    class="qty-stepper"
-    data-qty-stepper
-    @if($productId)
-        data-product-id="{{ $productId }}"
-    @endif
->
-    <button
-        type="button"
-        class="qty-btn qty-minus"
-        data-qty-minus
-        {{ $disabled || $value <= 1 ? 'disabled' : '' }}
-        aria-label="Decrease quantity"
-    >
-        <i class="fas fa-minus"></i>
+<div class="kss-qty" data-qty data-max="{{ $max }}">
+    <button type="button" class="kss-qty-btn" data-qty-minus aria-label="Decrease quantity" @disabled($disabled)>
+        <i class="fa-solid fa-minus"></i>
     </button>
-
-    <input
-        type="number"
-        class="qty-input"
-        value="{{ $value }}"
-        min="1"
-        max="{{ $max }}"
-        data-qty-input
-        {{ $disabled ? 'disabled' : '' }}
-        aria-label="Quantity"
-    >
-
-    <button
-        type="button"
-        class="qty-btn qty-plus"
-        data-qty-plus
-        {{ $disabled || $value >= $max ? 'disabled' : '' }}
-        aria-label="Increase quantity"
-    >
-        <i class="fas fa-plus"></i>
+    <input type="number" class="kss-qty-input" value="{{ $value }}" min="1" max="{{ $max }}" inputmode="numeric"
+           data-qty-input aria-label="Quantity" @disabled($disabled)>
+    <button type="button" class="kss-qty-btn" data-qty-plus aria-label="Increase quantity" @disabled($disabled)>
+        <i class="fa-solid fa-plus"></i>
     </button>
 </div>

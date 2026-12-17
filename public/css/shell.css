@@ -1,0 +1,551 @@
+/* =====================================================================
+   KHAN SUPER STORE: shell (announcement bar, header, menu, footer)
+   Loaded after theme.css, storefront only.
+   ===================================================================== */
+
+/* ---------- Announcement bar ---------- */
+.kss-announce {
+    background: #14201a;
+    color: #d6e2da;
+    font-size: .8rem;
+}
+
+.kss-announce-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 38px;
+    padding-block: .35rem;
+}
+
+.kss-announce a {
+    color: #d6e2da;
+}
+
+.kss-announce a:hover {
+    color: var(--kss-lime);
+}
+
+.kss-announce i {
+    color: var(--kss-lime);
+}
+
+.kss-announce-side {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    white-space: nowrap;
+}
+
+.kss-announce-links {
+    gap: 1.4rem;
+}
+
+.kss-announce-promo {
+    flex: 1;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .15rem .55rem;
+    text-align: center;
+}
+
+.kss-announce-promo strong {
+    color: #fff;
+}
+
+.kss-announce-sep {
+    margin-inline: .15rem;
+    opacity: .5;
+}
+
+.kss-announce-close {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #9fb3a7;
+    display: grid;
+    place-items: center;
+    transition: background .2s, color .2s;
+}
+
+.kss-announce-close:hover {
+    background: rgba(255, 255, 255, .1);
+    color: #fff;
+}
+
+@media (max-width: 575.98px) {
+    .kss-announce {
+        font-size: .74rem;
+    }
+}
+
+/* ---------- Header row 1 ---------- */
+.kss-header-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: .75rem;
+    row-gap: 0;
+    padding-block: .75rem;
+    transition: padding .25s;
+}
+
+.kss-header.scrolled .kss-header-main {
+    padding-block: .45rem;
+}
+
+.kss-header-actions {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-left: auto;
+}
+
+/* Phones: the search panel is a full-width row that slides open (store.css handles open/close) */
+.kss-search-panel {
+    order: 5;
+    flex: 0 0 100%;
+}
+
+.kss-search-panel .kss-search-form {
+    margin: .25rem 0 .8rem;
+}
+
+/* Pill buttons in the header (Login, account menu) */
+.kss-action {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    height: 44px;
+    padding: 0 .85rem;
+    border: 1px solid var(--kss-border);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--kss-ink);
+    font-size: .88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s, transform .25s var(--kss-ease);
+}
+
+.kss-action:hover,
+.kss-action.show {
+    background: var(--kss-primary-soft);
+    color: var(--kss-primary);
+    border-color: rgba(15, 107, 70, .3);
+    transform: translateY(-1px);
+}
+
+.kss-action .dropdown-toggle::after,
+.kss-action.dropdown-toggle::after {
+    margin-left: .15rem;
+}
+
+.dropdown-header {
+    font-size: .78rem;
+    color: var(--kss-muted);
+    white-space: normal;
+}
+
+/* ---------- Header row 2: the menu ---------- */
+.kss-mainnav {
+    padding: 0;
+    border-top: 1px solid rgba(232, 228, 218, .8);
+}
+
+.kss-header.scrolled .kss-mainnav {
+    padding: 0;
+}
+
+.kss-mainnav .navbar-nav {
+    gap: .15rem;
+}
+
+.kss-mainnav .nav-link {
+    font-size: .92rem;
+    padding: .7rem .9rem !important;
+}
+
+/* ---------- Desktop: logo | big search | actions ---------- */
+@media (min-width: 992px) {
+    .kss-header-main {
+        flex-wrap: nowrap;
+        column-gap: 1.25rem;
+    }
+
+    .kss-search-panel {
+        order: 0;
+        flex: 1 1 auto;
+        max-width: 640px;
+        margin-inline: auto;
+        position: relative;
+        max-height: none;
+        overflow: visible;
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .kss-search-panel .kss-search-form {
+        margin: 0;
+    }
+
+    /* live suggestions float below the bar instead of pushing the page */
+    .kss-search-results {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        z-index: 1050;
+        margin: 0;
+        padding: .5rem;
+        background: #fff;
+        border: 1px solid var(--kss-border);
+        border-radius: var(--kss-radius);
+        box-shadow: var(--kss-shadow-lg);
+    }
+
+    .kss-search-results:empty {
+        display: none;
+        padding: 0;
+        border: 0;
+    }
+
+    .kss-header-actions {
+        margin-left: 0;
+    }
+
+    .kss-brand-text small {
+        display: block;
+    }
+}
+
+/* ---------- Phones and tablets: the menu is a card ---------- */
+@media (max-width: 991.98px) {
+    .kss-mainnav {
+        border-top: 0;
+    }
+
+    .kss-mainnav .navbar-collapse {
+        margin: .1rem 0 .9rem;
+        padding: .9rem;
+        border-radius: var(--kss-radius);
+    }
+
+    .kss-mainnav .navbar-nav {
+        gap: 0;
+    }
+
+    .kss-mobile-auth {
+        display: flex;
+        flex-direction: column;
+        gap: .5rem;
+        margin-top: .8rem;
+        padding-top: .8rem;
+        border-top: 1px dashed var(--kss-border);
+    }
+
+    .kss-mobile-link {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        width: 100%;
+        padding: .65rem .5rem;
+        border: 0;
+        border-radius: var(--kss-radius-sm);
+        background: transparent;
+        color: var(--kss-ink);
+        font-weight: 500;
+        text-align: left;
+    }
+
+    .kss-mobile-link i {
+        width: 20px;
+        text-align: center;
+        color: var(--kss-primary);
+    }
+
+    .kss-mobile-link.text-danger i {
+        color: inherit;
+    }
+
+    .kss-mobile-link:hover {
+        background: var(--kss-primary-soft);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .kss-header-actions {
+        gap: .4rem;
+    }
+
+    .kss-brand-mark {
+        width: 40px;
+        height: 40px;
+    }
+
+    .kss-brand-text strong {
+        font-size: 1rem;
+    }
+}
+
+/* ---------- Footer: trust strip ---------- */
+.kss-trust-wrap {
+    margin-top: 4.5rem;
+}
+
+.kss-trust {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--kss-border);
+    border-radius: var(--kss-radius);
+    background: var(--kss-border);
+    box-shadow: var(--kss-shadow-sm);
+}
+
+.kss-trust-item {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    padding: 1.1rem 1.3rem;
+    background: #fff;
+}
+
+.kss-trust-item>i {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--kss-lime-soft);
+    color: var(--kss-lime-dark);
+    font-size: 1.1rem;
+}
+
+.kss-trust-item strong {
+    display: block;
+    font-family: var(--kss-font-heading);
+    font-size: .95rem;
+}
+
+.kss-trust-item span {
+    font-size: .8rem;
+    color: var(--kss-muted);
+}
+
+.kss-trust-wrap+.kss-footer {
+    margin-top: 2.5rem;
+}
+
+@media (max-width: 991.98px) {
+    .kss-trust {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .kss-trust {
+        grid-template-columns: 1fr;
+    }
+
+    .kss-trust-wrap {
+        margin-top: 3rem;
+    }
+}
+
+/* ---------- Footer: bottom bar ---------- */
+.kss-footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem 1.2rem;
+    font-size: .85rem;
+}
+
+.kss-footer-legal a {
+    color: #b8cdc0;
+}
+
+.kss-footer-legal a:hover {
+    color: #fff;
+}
+
+.kss-footer-pay {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .25rem .7rem;
+    border-radius: 999px;
+    background: rgba(166, 217, 54, .14);
+    color: #d4f56b;
+    font-weight: 600;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =====================================================================
+   Header fix (final): explicit rules that win over every earlier edit
+   ===================================================================== */
+#kssHeader .kss-header-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: .75rem;
+    row-gap: 0;
+    padding-block: .75rem;
+}
+
+#kssHeader.scrolled .kss-header-main {
+    padding-block: .45rem;
+}
+
+/* The search pill (same look on phones and laptops) */
+#kssHeader #searchPanel .kss-search-form {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    box-sizing: border-box;
+    height: 48px;
+    min-height: 0;
+    margin: 0;
+    padding: 0 .3rem 0 1.1rem;
+    background: #fff;
+    border: 1px solid #d9d4c6;
+    border-radius: 999px;
+    box-shadow: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+#kssHeader #searchPanel .kss-search-form:hover {
+    border-color: #bdb7a5;
+}
+
+#kssHeader #searchPanel .kss-search-form:focus-within {
+    border-color: var(--kss-primary);
+    box-shadow: 0 0 0 4px rgba(166, 217, 54, .3);
+}
+
+#kssHeader #searchPanel .kss-search-form input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    background: transparent;
+    font-size: .95rem;
+}
+
+#kssHeader #searchPanel .kss-search-form .btn {
+    height: 38px;
+    padding: 0 1.2rem;
+    font-size: .9rem;
+    border-radius: 999px;
+}
+
+/* Phones: the search drops down as a full-width row under the logo row */
+@media (max-width: 991.98px) {
+    #kssHeader #searchPanel {
+        order: 5;
+        flex: 0 0 100%;
+    }
+
+    #kssHeader #searchPanel .kss-search-form {
+        margin: .25rem 0 .8rem;
+    }
+}
+
+/* Laptops: the search is always open in the middle of the header */
+@media (min-width: 992px) {
+    #kssHeader .kss-header-main {
+        flex-wrap: nowrap;
+        column-gap: 1.25rem;
+    }
+
+    #kssHeader #searchPanel {
+        order: 0;
+        flex: 1 1 auto;
+        max-width: 620px;
+        height: auto;
+        margin: 0 auto;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        position: relative;
+        max-height: none;
+        overflow: visible;
+        visibility: visible;
+        opacity: 1;
+    }
+
+    #kssHeader #searchPanel .search-spacer {
+        display: none;
+    }
+
+    #kssHeader .kss-header-actions {
+        margin-left: 0;
+    }
+
+    /* live suggestions float under the bar instead of pushing the page */
+    #kssHeader #searchPanel .kss-search-results {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        z-index: 1050;
+        margin: 0;
+        padding: .5rem;
+        background: #fff;
+        border: 1px solid var(--kss-border);
+        border-radius: var(--kss-radius);
+        box-shadow: var(--kss-shadow-lg);
+    }
+
+    #kssHeader #searchPanel .kss-search-results:empty {
+        display: none;
+        padding: 0;
+        border: 0;
+    }
+}
+
+/* Menu row: slim, links vertically centred */
+#kssHeader .kss-mainnav,
+#kssHeader.scrolled .kss-mainnav {
+    padding: 0;
+}
+
+#kssHeader .kss-mainnav .navbar-collapse {
+    padding-block: 0;
+}
+
+@media (min-width: 992px) {
+    #kssHeader .kss-mainnav .nav-link {
+        padding: .6rem .9rem !important;
+        line-height: 1.4;
+    }
+
+    #kssHeader .kss-mainnav .nav-link::before {
+        bottom: 0;
+    }
+}
